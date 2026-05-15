@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative Corner | Sark G Creation</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages/creative-corner.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <nav class="navbar container" aria-label="Main Navigation">
+        <a class="brand" href="./index.html" aria-label="Sark G Creation Home">
+          <img src="./assets/logos/logo.png" alt="Sark G Creation" />
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="desktopNav">
+          <a href="./index.html#about">About</a>
+          <a href="./index.html#services">Services</a>
+          <a href="./index.html#work">Work</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./learn.html">Learn</a>
+          <a href="./free-templates.html">Free Templates</a>
+          <a class="corner-link is-active" href="./creative-corner.html">Creative Corner</a>
+          <a href="./index.html#contact">Contact</a>
+        </div>
+
+        <a class="btn btn-gradient btn-sm desktop-call" href="./index.html#contact" data-book-modal>Book a Call</a>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <nav class="mobile-nav-links">
+          <a href="./index.html#about">About</a>
+          <a href="./index.html#services">Services</a>
+          <a href="./index.html#work">Work</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./learn.html">Learn</a>
+          <a href="./free-templates.html">Free Templates</a>
+          <a href="./creative-corner.html">Creative Corner</a>
+          <a href="./index.html#contact">Contact</a>
+        </nav>
+        <div class="mobile-menu-footer">
+          <a class="btn btn-gradient" href="./index.html#contact" data-book-modal>
+            <i class="fa-solid fa-calendar-check"></i> Book a Call
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="corner-page">
+      <section class="section corner-hero">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="container">
+          <p class="pill"><i class="fa-solid fa-sparkles"></i> Creative Corner</p>
+          <h1 class="section-title">Design that <span class="text-gradient">turns heads</span></h1>
+          <p>
+            From logos and brand identity to motion graphics and social content,
+            we craft bold visuals that make your brand unforgettable.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gradient btn-lg" href="#design-services">Explore Services</a>
+            <a class="btn btn-outline btn-lg" href="#portfolio">View Portfolio</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section corner-services">
+        <div class="container">
+          <div class="section-head">
+            <p class="badge">What We Create</p>
+            <h2 class="section-title">Design Services</h2>
+            <p>From logos to full motion graphics — every creative asset your brand needs in one place.</p>
+          </div>
+          <div class="corner-service-grid" id="cornerServicesGrid"></div>
+        </div>
+      </section>
+
+      <section id="portfolio" class="section corner-portfolio">
+        <div class="container">
+          <div class="section-head center">
+            <p class="badge">Portfolio</p>
+            <h2 class="section-title">Design Samples</h2>
+            <p>Recent creative work across branding, social, motion, and eLearning visuals.</p>
+          </div>
+          <div class="portfolio-grid" id="portfolioGrid"></div>
+        </div>
+      </section>
+
+      <section class="section corner-clients">
+        <div class="container">
+          <div class="section-head center">
+            <p class="badge">Trusted By</p>
+            <h2 class="section-title">Our Clients</h2>
+            <p>Brands we’ve helped look and perform better.</p>
+          </div>
+          <div class="clients-grid" id="clientsGrid"></div>
+        </div>
+      </section>
+
+      <section class="section corner-testimonials">
+        <div class="container">
+          <div class="section-head center">
+            <p class="badge">Client Love</p>
+            <h2 class="section-title">What Clients Say</h2>
+          </div>
+          <div class="corner-testimonials-grid" id="cornerTestimonials"></div>
+        </div>
+      </section>
+
+      <section class="section corner-cta">
+        <div class="orb orb-c"></div>
+        <div class="orb orb-d"></div>
+        <div class="container corner-cta-inner">
+          <h2 class="section-title">Ready for creative work that stands out?</h2>
+          <p>
+            Let’s build your next campaign, brand system, or design package with speed and quality.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-white btn-lg" href="./index.html#contact" data-book-modal>Start a Project</a>
+            <a class="btn btn-outline-light btn-lg" href="./blog.html">See More Insights</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <article>
+          <a class="brand" href="./index.html"><img src="./assets/logos/logo.png" alt="Sark G Creation" /></a>
+          <p>
+            A complete design house and top-notch eLearning provider with 15+ years of expertise
+            delivering AI-powered learning experiences.
+          </p>
+        </article>
+        <article>
+          <h4>Pages</h4>
+          <a href="./index.html#about">About</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./learn.html">Learn</a>
+          <a href="./free-templates.html">Free Templates</a>
+          <a href="./creative-corner.html">Creative Corner</a>
+        </article>
+        <article>
+          <h4>Connect</h4>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+          <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          <a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a>
+          <a href="mailto:info@sarkgcreation.com"><i class="fa-regular fa-envelope"></i> info@sarkgcreation.com</a>
+        </article>
+      </div>
+      <p class="copyright">© <span id="year"></span> Sark G Creation. All rights reserved.</p>
+    </footer>
+
+    <script src="./js/main.js" defer></script>
+    <script src="./js/nav.js" defer></script>
+    <script src="./js/pages/creative-corner.js" defer></script>
+  </body>
+</html>

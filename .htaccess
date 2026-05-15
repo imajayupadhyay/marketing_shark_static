@@ -1,0 +1,155 @@
+# ============================================================
+#  Sark G Creation — Apache / Hostinger configuration
+#  public_html/.htaccess
+# ============================================================
+
+# Disable directory browsing
+Options -Indexes -MultiViews
+
+# Default document
+DirectoryIndex index.html
+
+# ── URL rewriting ────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Force HTTPS (Hostinger provides SSL — redirect HTTP → HTTPS)
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # 2. Remove www  →  non-www  (pick one; comment out to keep www)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # 3. Canonical home: /index.html  →  /
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  # 4. Strip .html extension from inbound requests
+  #    Uses THE_REQUEST so it reads the *original* browser request,
+  #    preventing a rewrite loop when we later map clean URL → .html.
+  #    Preserves query strings (e.g. blog-detail?post=slug).
+  RewriteCond %{THE_REQUEST} \s/([^.\s]+)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # 5. Let real files and directories through (CSS, JS, images, fonts…)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 6. Map clean URLs to .html files
+  #    /blog          →  blog.html
+  #    /creative-corner →  creative-corner.html
+  #    /blog-detail?post=slug  →  blog-detail.html?post=slug  (QS kept automatically)
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.html [L]
+
+  # 7. Anything else → 404
+  RewriteRule ^ /404.html [L]
+</IfModule>
+
+# ── Custom error pages ───────────────────────────────────────
+ErrorDocument 400 /404.html
+ErrorDocument 403 /404.html
+ErrorDocument 404 /404.html
+ErrorDocument 500 /404.html
+
+# ── Gzip / Brotli compression ────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE font/woff
+  AddOutputFilterByType DEFLATE font/woff2
+  AddOutputFilterByType DEFLATE application/font-woff
+  AddOutputFilterByType DEFLATE application/font-woff2
+
+  # Don't compress already-compressed formats
+  SetEnvIfNoCase Request_URI \
+    \.(?:gif|jpe?g|png|webp|ico|zip|gz|br)$ no-gzip dont-vary
+</IfModule>
+
+# ── Browser caching ──────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # HTML — always revalidate (no stale pages)
+  ExpiresByType text/html                  "access plus 0 seconds"
+
+  # CSS & JS — 1 month (update filenames to bust cache)
+  ExpiresByType text/css                   "access plus 1 month"
+  ExpiresByType application/javascript     "access plus 1 month"
+  ExpiresByType text/javascript            "access plus 1 month"
+
+  # Images — 1 year
+  ExpiresByType image/png                  "access plus 1 year"
+  ExpiresByType image/jpeg                 "access plus 1 year"
+  ExpiresByType image/jpg                  "access plus 1 year"
+  ExpiresByType image/webp                 "access plus 1 year"
+  ExpiresByType image/gif                  "access plus 1 year"
+  ExpiresByType image/svg+xml             "access plus 1 year"
+  ExpiresByType image/x-icon              "access plus 1 year"
+  ExpiresByType image/vnd.microsoft.icon  "access plus 1 year"
+
+  # Fonts — 1 year
+  ExpiresByType font/woff                  "access plus 1 year"
+  ExpiresByType font/woff2                 "access plus 1 year"
+  ExpiresByType application/font-woff      "access plus 1 year"
+  ExpiresByType application/font-woff2     "access plus 1 year"
+  ExpiresByType application/vnd.ms-fontobject "access plus 1 year"
+</IfModule>
+
+# ── Cache-Control headers ────────────────────────────────────
+<IfModule mod_headers.c>
+  # HTML — no caching
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  # Static assets — long-lived, immutable
+  <FilesMatch "\.(css|js|png|jpg|jpeg|webp|gif|svg|ico|woff|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # ── Security headers ────────────────────────────────────────
+  # Prevent MIME-type sniffing
+  Header always set X-Content-Type-Options "nosniff"
+  # Block clickjacking (allow same origin iframes only)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Legacy XSS protection for old browsers
+  Header always set X-XSS-Protection "1; mode=block"
+  # Control referrer information
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Restrict access to browser APIs
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Strict Transport Security — 1 year (enable after confirming HTTPS works)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# ── MIME types ───────────────────────────────────────────────
+<IfModule mod_mime.c>
+  AddType text/html              .html .htm
+  AddType text/css               .css
+  AddType application/javascript .js
+  AddType image/svg+xml          .svg .svgz
+  AddType image/webp             .webp
+  AddType image/x-icon           .ico
+  AddType font/woff              .woff
+  AddType font/woff2             .woff2
+  AddType application/font-woff  .woff
+  AddType application/font-woff2 .woff2
+</IfModule>
+
+# ── Remove ETag (rely on Cache-Control/Expires instead) ──────
+<IfModule mod_headers.c>
+  Header unset ETag
+</IfModule>
+FileETag None
+
+# ── Character encoding ───────────────────────────────────────
+AddDefaultCharset UTF-8

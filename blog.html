@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog | Sark G Creation</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages/blog.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <nav class="navbar container" aria-label="Main Navigation">
+        <a class="brand" href="./index.html" aria-label="Sark G Creation Home">
+          <img src="./assets/logos/logo.png" alt="Sark G Creation" />
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="desktopNav">
+          <a href="./index.html#about">About</a>
+          <a href="./index.html#services">Services</a>
+          <a href="./index.html#work">Work</a>
+          <a class="is-active" href="./blog.html">Blog</a>
+          <a href="./learn.html">Learn</a>
+          <a href="./free-templates.html">Free Templates</a>
+          <a class="corner-link" href="./creative-corner.html"><i class="fa-solid fa-wand-magic-sparkles fa-xs"></i> Creative Corner</a>
+          <a href="./index.html#contact">Contact</a>
+        </div>
+
+        <a class="btn btn-gradient btn-sm desktop-call" href="./index.html#contact" data-book-modal>Book a Call</a>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <nav class="mobile-nav-links">
+          <a href="./index.html#about">About</a>
+          <a href="./index.html#services">Services</a>
+          <a href="./index.html#work">Work</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./learn.html">Learn</a>
+          <a href="./free-templates.html">Free Templates</a>
+          <a href="./creative-corner.html">Creative Corner</a>
+          <a href="./index.html#contact">Contact</a>
+        </nav>
+        <div class="mobile-menu-footer">
+          <a class="btn btn-gradient" href="./index.html#contact" data-book-modal>
+            <i class="fa-solid fa-calendar-check"></i> Book a Call
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-page">
+      <section class="section blog-hero">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="container">
+          <p class="pill"><span>✦</span> Our Blog</p>
+          <h1 class="section-title">Insights from <span class="text-gradient">Our Team</span></h1>
+          <p>Tips, strategies, and industry insights on eLearning, instructional design, and visual branding.</p>
+          <a class="hero-link" href="./free-resources.html"><i class="fa-brands fa-youtube"></i> Browse our free video tutorials</a>
+        </div>
+      </section>
+
+      <section class="blog-filter-wrap">
+        <div class="container">
+          <div class="blog-filters" id="categoryFilters"></div>
+        </div>
+      </section>
+
+      <section class="section featured-wrap">
+        <div class="container">
+          <p class="section-label">Featured Post</p>
+          <article class="featured-card" id="featuredPost"></article>
+        </div>
+      </section>
+
+      <section class="section blog-grid-wrap">
+        <div class="container">
+          <p class="section-label">All Articles</p>
+          <div class="blog-grid" id="blogGrid"></div>
+          <div class="blog-load-wrap">
+            <button class="btn btn-outline btn-lg" id="loadMoreBtn">Load More Articles <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section newsletter">
+        <div class="orb orb-c"></div>
+        <div class="orb orb-d"></div>
+        <div class="container newsletter-inner">
+          <h2 class="section-title">Stay in the Loop</h2>
+          <p>Get the latest eLearning tips and design insights delivered to your inbox.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="you@company.com" required />
+            <button class="btn btn-lg" type="submit">Subscribe</button>
+          </form>
+          <p class="newsletter-note" id="newsletterNote" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <article>
+          <a class="brand" href="./index.html"><img src="./assets/logos/logo.png" alt="Sark G Creation" /></a>
+          <p>
+            A complete design house and top-notch eLearning provider with 15+ years of expertise
+            delivering AI-powered learning experiences.
+          </p>
+        </article>
+        <article>
+          <h4>Pages</h4>
+          <a href="./index.html#about">About</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./learn.html">Learn</a>
+          <a href="./free-templates.html">Free Templates</a>
+          <a href="./creative-corner.html">Creative Corner</a>
+        </article>
+        <article>
+          <h4>Connect</h4>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+          <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          <a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a>
+          <a href="mailto:info@sarkgcreation.com"><i class="fa-regular fa-envelope"></i> info@sarkgcreation.com</a>
+        </article>
+      </div>
+      <p class="copyright">© <span id="year"></span> Sark G Creation. All rights reserved.</p>
+    </footer>
+
+    <script src="./js/main.js" defer></script>
+    <script src="./js/nav.js" defer></script>
+    <script src="./js/pages/blog-data.js" defer></script>
+    <script src="./js/pages/blog.js" defer></script>
+  </body>
+</html>

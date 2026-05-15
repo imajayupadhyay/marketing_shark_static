@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Detail | Sark G Creation</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages/blog.css" />
+    <link rel="stylesheet" href="./css/pages/blog-detail.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <nav class="navbar container" aria-label="Main Navigation">
+        <a class="brand" href="./index.html" aria-label="Sark G Creation Home">
+          <img src="./assets/logos/logo.png" alt="Sark G Creation" />
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="nav-links" id="desktopNav">
+          <a href="./index.html#about">About</a>
+          <a href="./index.html#services">Services</a>
+          <a href="./index.html#work">Work</a>
+          <a class="is-active" href="./blog.html">Blog</a>
+          <a href="./learn.html">Learn</a>
+          <a href="./free-templates.html">Free Templates</a>
+          <a class="corner-link" href="./creative-corner.html"><i class="fa-solid fa-wand-magic-sparkles fa-xs"></i> Creative Corner</a>
+          <a href="./index.html#contact">Contact</a>
+        </div>
+
+        <a class="btn btn-gradient btn-sm desktop-call" href="./index.html#contact" data-book-modal>Book a Call</a>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <nav class="mobile-nav-links">
+          <a href="./index.html#about">About</a>
+          <a href="./index.html#services">Services</a>
+          <a href="./index.html#work">Work</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./learn.html">Learn</a>
+          <a href="./free-templates.html">Free Templates</a>
+          <a href="./creative-corner.html">Creative Corner</a>
+          <a href="./index.html#contact">Contact</a>
+        </nav>
+        <div class="mobile-menu-footer">
+          <a class="btn btn-gradient" href="./index.html#contact" data-book-modal>
+            <i class="fa-solid fa-calendar-check"></i> Book a Call
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="detail-page">
+      <section class="section detail-hero">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="container">
+          <p class="pill" id="detailCategory">eLearning Strategy</p>
+          <h1 class="section-title" id="detailTitle">Loading article...</h1>
+          <div class="detail-meta">
+            <span id="detailAuthor"></span>
+            <span id="detailReadTime"></span>
+            <span id="detailDate"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section detail-content-wrap">
+        <div class="container detail-layout">
+          <article class="detail-content">
+            <div class="detail-cover" id="detailCover"></div>
+            <p id="detailIntro"></p>
+
+            <h2>Key Takeaways</h2>
+            <ul id="detailPoints"></ul>
+
+            <blockquote id="detailQuote"></blockquote>
+
+            <h2>Implementation Blueprint</h2>
+            <ol id="detailSteps"></ol>
+
+            <h2>Final Thoughts</h2>
+            <p id="detailClosing"></p>
+          </article>
+
+          <aside class="detail-sidebar">
+            <div class="sticky-box">
+              <h3>Related Articles</h3>
+              <div id="relatedPosts"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section detail-cta">
+        <div class="container cta-banner">
+          <div>
+            <p class="badge">Need Help Applying This?</p>
+            <h3>Let’s build your next high-impact learning experience.</h3>
+            <p>We can turn strategy into production-ready courses and design systems.</p>
+          </div>
+          <a class="btn btn-gradient btn-lg" href="./index.html#contact" data-book-modal>Start a Project</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <article>
+          <a class="brand" href="./index.html"><img src="./assets/logos/logo.png" alt="Sark G Creation" /></a>
+          <p>
+            A complete design house and top-notch eLearning provider with 15+ years of expertise
+            delivering AI-powered learning experiences.
+          </p>
+        </article>
+        <article>
+          <h4>Pages</h4>
+          <a href="./index.html#about">About</a>
+          <a href="./blog.html">Blog</a>
+          <a href="./learn.html">Learn</a>
+          <a href="./free-templates.html">Free Templates</a>
+          <a href="./creative-corner.html">Creative Corner</a>
+        </article>
+        <article>
+          <h4>Connect</h4>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i> Twitter</a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+          <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          <a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a>
+          <a href="mailto:info@sarkgcreation.com"><i class="fa-regular fa-envelope"></i> info@sarkgcreation.com</a>
+        </article>
+      </div>
+      <p class="copyright">© <span id="year"></span> Sark G Creation. All rights reserved.</p>
+    </footer>
+
+    <script src="./js/main.js" defer></script>
+    <script src="./js/nav.js" defer></script>
+    <script src="./js/pages/blog-data.js" defer></script>
+    <script src="./js/pages/blog-detail.js" defer></script>
+  </body>
+</html>
